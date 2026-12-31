@@ -16,6 +16,7 @@ DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 SERPAPI_API_KEY = os.getenv("SERPAPI_API_KEY")
 SERPAPI_SEARCH_URL = "https://serpapi.com"
 
+
 GRADING_FEE = 25.00  # Grading cost + shipping roundtrip
 SELLER_FEE_PCT = 0.13  # Estimated marketplace sales fee (13%)
 MIN_ROI_TARGET = 0.40  # Alert target: >40% expected ROI
