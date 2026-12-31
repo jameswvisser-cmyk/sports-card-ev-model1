@@ -36,7 +36,7 @@ In practice, browser scraping carried heavy runtime overhead, fragile CSS select
 
 ### v2: Structured API Lookup (`SerpApi` + `.env`)
 To make runs faster and less brittle, I replaced headless browser scraping with SerpApi's eBay engine (`engine="ebay"`, `LH_BIN="1"` for Buy It Now only, `_sop="10"` for lowest price + shipping first, and `_udhi` capped at `max_buy_price`). Moving from HTML scraping to JSON responses also brought three practical improvements:
-- **Broader raw-listing filtering:** Expanded exclusions to cover `psa 8`, standalone grader names (`psa`, `bgs`, `sgc`, `cgc`), and non-raw listings (`reprint`, `rp`, `digital`, `break`), matched on word boundaries so short tokens like `rp` do not accidentally drop unrelated titles.
+- **Broader raw-listing filtering:** Expanded exclusions to cover standalone grader names (`psa`, `bgs`, `sgc`, `cgc`), and non-raw listings (`reprint`, `rp`, `digital`, `break`), matched on word boundaries so short tokens like `rp` do not accidentally drop unrelated titles.
 - **Credential management:** Loaded both `SERPAPI_API_KEY` and `DISCORD_WEBHOOK_URL` from a local `.env` file via `python-dotenv` rather than hardcoding secrets.
 - **Input hygiene:** Dropped rows with missing prices or non-positive `pop_total` instead of silently substituting `0.0` prices and `1.0` population denominators as v1 did.
 
