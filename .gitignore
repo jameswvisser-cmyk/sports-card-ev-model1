@@ -1,0 +1,5 @@
+.env
+watch_list.csv
+__pycache__/
+*.pyc
+.DS_Store
